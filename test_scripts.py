@@ -1,4 +1,8 @@
-from clean_csv import clean_rows
+import sys
+
+import pytest
+
+from clean_csv import clean_rows, main
 from organize_files import apply_moves, plan_moves
 
 
@@ -24,3 +28,12 @@ def test_apply_never_overwrites(tmp_path):
     (tmp_path / "a.txt").write_text("new")
     assert apply_moves(plan_moves(tmp_path)) == 0
     assert (tmp_path / "txt" / "a.txt").read_text() == "old"
+
+
+def test_same_input_and_output_is_refused(tmp_path, monkeypatch):
+    path = tmp_path / "s.csv"
+    path.write_text("a\n1\n1\n")
+    monkeypatch.setattr(sys, "argv", ["clean_csv.py", str(path), str(path)])
+    with pytest.raises(SystemExit):
+        main()
+    assert path.read_text() == "a\n1\n1\n"

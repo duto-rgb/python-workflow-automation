@@ -1,6 +1,7 @@
 """Clean a messy CSV: trim spaces, tidy headers, drop empty and duplicate rows."""
 import argparse
 import csv
+import os
 
 
 def clean_rows(rows):
@@ -23,6 +24,9 @@ def main():
     parser.add_argument("input")
     parser.add_argument("output")
     args = parser.parse_args()
+
+    if os.path.exists(args.output) and os.path.samefile(args.input, args.output):
+        parser.error("output must be a different file from input")
 
     with open(args.input, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.reader(f))
