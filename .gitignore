@@ -1,0 +1,3 @@
+__pycache__/
+.pytest_cache/
+sample_data/clean_contacts.csv
