@@ -1,18 +1,35 @@
 # Python Workflow Automation
 
-Demo project with two small command-line tools for repetitive file and data chores. All sample data is made up.
+[![tests](https://github.com/duto-rgb/python-workflow-automation/actions/workflows/tests.yml/badge.svg)](https://github.com/duto-rgb/python-workflow-automation/actions/workflows/tests.yml) ![Python 3.8+](https://img.shields.io/badge/Python_3.8+-3776ab)
 
-## Problem
-Messy spreadsheets and cluttered folders take time to fix by hand, and manual fixes are easy to get wrong.
+Two small command-line tools for chores that are dull to do by hand: cleaning a messy CSV and tidying a cluttered folder. This is a demo project and the sample data is made up.
+
+## Before and after
+
+Input (`sample_data/messy_contacts.csv`):
+```
+ Full Name ,City , Signup Date
+  Jane   Doe ,Nairobi,2025-01-04
+Jane Doe,Nairobi,2025-01-04
+,,
+John  Sample , Kisumu ,2025-02-11
+```
+
+Output:
+```
+full_name,city,signup_date
+Jane Doe,Nairobi,2025-01-04
+John Sample,Kisumu,2025-02-11
+```
 
 ## Tools
-| Script | What it does |
-|---|---|
-| `clean_csv.py` | Trims spaces, tidies headers, drops empty and duplicate rows |
-| `organize_files.py` | Sorts files into folders by extension, with a preview first and no overwriting |
+| Script | What it does | Safety net |
+|---|---|---|
+| `clean_csv.py` | Trims spaces, tidies headers, drops empty and duplicate rows | Won't write over its own input |
+| `organize_files.py` | Sorts files into folders by extension | Previews first, never overwrites |
 
 ## Run it
-Needs Python 3.8+. No extra packages for the scripts.
+The scripts need no extra packages.
 
 ```bash
 python clean_csv.py sample_data/messy_contacts.csv sample_data/clean_contacts.csv
@@ -26,5 +43,5 @@ pip install pytest
 python -m pytest -v
 ```
 
-## Skills shown
-Python, automated testing, CI with GitHub Actions, safe handling of user files.
+## Known issues
+Open bugs are written up in the [QA testing portfolio](https://github.com/duto-rgb/qa-testing-portfolio).
